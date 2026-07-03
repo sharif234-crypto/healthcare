@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Doctors | MediCare Health Center</title>
+    <meta name="description" content="Meet our expert team of doctors at MediCare Health Center. Highly qualified specialists across all medical departments." />
+    <meta name="keywords" content="doctors, medical specialists, cardiologist, neurologist, pediatrician, healthcare team" />
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background: #f8fafc;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            margin: 0.6rem auto 0;
+            border-radius: 4px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 34px rgba(37, 99, 235, 0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+        .btn-outline:hover {
+            background: #2563eb;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .btn-emergency {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.3);
+        }
+        .btn-emergency:hover {
+            transform: scale(1.04);
+            box-shadow: 0 12px 32px rgba(220, 38, 38, 0.4);
+        }
+        .btn-light {
+            background: #fff;
+            color: #1e293b;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+        .btn-light:hover {
+            background: #f1f5f9;
+            transform: translateY(-2px);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo a {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+        .logo i {
+            color: #2563eb;
+            margin-right: 10px;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo span {
+            background: linear-gradient(135deg, #0f172a, #334155);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #0f172a;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+        .nav-list {
+            display: flex;
+            gap: 2.2rem;
+            align-items: center;
+        }
+        .nav-list a {
+            font-weight: 600;
+            color: #475569;
+            padding: 0.4rem 0;
+            border-bottom: 3px solid transparent;
+            transition: 0.25s;
+            font-size: 0.95rem;
+            letter-spacing: 0.2px;
+        }
+        .nav-list a:hover,
+        .nav-list a.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+
+        /* ===== DOCTORS HERO ===== */
+        .doctors-hero {
+            position: relative;
+            background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+            padding: 4rem 0 3.5rem;
+            color: #fff;
+            overflow: hidden;
+        }
+        .doctors-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .doctors-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+        }
+        .doctors-hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+        }
+        .doctors-hero-content h1 span {
+            background: linear-gradient(135deg, #93c5fd, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .doctors-hero-content p {
+            font-size: 1.2rem;
+            opacity: 0.85;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        /* ===== DOCTORS GRID ===== */
+        .doctors-section {
+            padding: 5rem 0;
+            background: #ffffff;
+        }
+        .doctors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .doctor-card {
+            background: #f8fafc;
+            padding: 2rem 1.8rem;
+            border-radius: 24px;
+            border: 1px solid #e9edf2;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .doctor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            opacity: 0;
+            transition: 0.4s;
+        }
+        .doctor-card:hover::before {
+            opacity: 1;
+        }
+        .doctor-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.06);
+            border-color: #2563eb;
+        }
+        .doctor-card .doctor-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.2rem;
+            color: #fff;
+            font-weight: 700;
+        }
+        .doctor-card .doctor-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        .doctor-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .doctor-card .doctor-title {
+            color: #2563eb;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.3rem;
+        }
+        .doctor-card .doctor-specialty {
+            display: inline-block;
+            background: #e9edf2;
+            padding: 0.2rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1e293b;
+            margin-bottom: 0.8rem;
+        }
+        .doctor-card p {
+            color: #475569;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .doctor-card .doctor-details {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-top: 0.5rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #e9edf2;
+        }
+        .doctor-card .doctor-details span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.8rem;
+            color: #475569;
+        }
+        .doctor-card .doctor-details span i {
+            color: #2563eb;
+        }
+        .doctor-card .doctor-cta {
+            margin-top: 1rem;
+            display: inline-block;
+            font-weight: 600;
+            color: #2563eb;
+            transition: 0.25s;
+        }
+        .doctor-card .doctor-cta i {
+            transition: 0.25s;
+            margin-left: 4px;
+        }
+        .doctor-card .doctor-cta:hover {
+            color: #1d4ed8;
+        }
+        .doctor-card .doctor-cta:hover i {
+            transform: translateX(4px);
+        }
+
+        /* ===== STATISTICS SECTION ===== */
+        .stats-section {
+            padding: 4rem 0;
+            background: #f1f5f9;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+        .stat-item {
+            background: #fff;
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            border: 1px solid #e9edf2;
+            transition: 0.3s;
+        }
+        .stat-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+        }
+        .stat-item .number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #2563eb;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+        .stat-item .label {
+            color: #475569;
+            font-weight: 500;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: #fff;
+        }
+        .cta-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .cta-text h2 {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        .cta-text p {
+            opacity: 0.8;
+        }
+        .cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 4rem 0 0;
+        }
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid #1e293b;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.8rem;
+        }
+        .footer-logo i {
+            color: #2563eb;
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        .footer-col p {
+            margin: 0.8rem 0 1.2rem;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #1e293b;
+            color: #cbd5e1;
+            border-radius: 50%;
+            margin-right: 0.6rem;
+            transition: 0.25s;
+            font-size: 1rem;
+        }
+        .footer-social a:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .footer-col ul li {
+            margin-bottom: 0.6rem;
+        }
+        .footer-col ul li a:hover {
+            color: #fff;
+        }
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+        .footer-contact i {
+            color: #2563eb;
+            width: 20px;
+        }
+        .footer-bottom {
+            padding: 1.5rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .doctors-hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .doctors-grid {
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            .nav {
+                display: none;
+                width: 100%;
+                background: #fff;
+                padding: 1.2rem 0;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 999;
+                border-radius: 0 0 20px 20px;
+            }
+            .nav.open {
+                display: block;
+            }
+            .nav-list {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 0 24px;
+            }
+            .nav-list a {
+                display: block;
+                padding: 0.6rem 0;
+            }
+            .doctors-hero {
+                padding: 3.5rem 0;
+            }
+            .doctors-hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .doctors-grid {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .cta-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        @media (max-width: 480px) {
+            .doctors-hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .doctor-card .doctor-avatar {
+                width: 100px;
+                height: 100px;
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" role="banner">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-heartbeat" aria-hidden="true"></i>
+                    <span>MediCare</span>
+                </a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="departments.html">Departments</a></li>
+                    <li><a href="doctors.html" class="active">Doctors</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="health-tips.html">Health Tips</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== DOCTORS HERO ===== -->
+    <section class="doctors-hero" aria-label="Doctors hero banner">
+        <div class="container doctors-hero-content">
+            <h1>Our Expert <span>Doctors</span></h1>
+            <p>Meet our team of highly qualified specialists dedicated to providing exceptional patient care across all medical departments.</p>
+        </div>
+    </section>
+
+    <!-- ===== DOCTORS GRID ===== -->
+    <section class="doctors-section">
+        <div class="container">
+            <h2 class="section-title">Medical Specialists</h2>
+            <div class="doctors-grid">
+                <!-- Doctor 1 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. Sarah Johnson</h3>
+                    <div class="doctor-title">Chief Medical Officer</div>
+                    <span class="doctor-specialty">Cardiology</span>
+                    <p>30+ years of experience in interventional cardiology and cardiac surgery. Leading heart care specialist.</p>
+                    <div class="doctor-details">
+                        <span><i class="fas fa-graduation-cap"></i> Harvard Medical</span>
+                        <span><i class="fas fa-clock"></i> 25+ yrs</span>
+                        <span><i class="fas fa-star"></i> 4.9/5</span>
+                    </div>
+                    <a href="contact.html" class="doctor-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Doctor 2 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. Michael Chen</h3>
+                    <div class="doctor-title">Head of Department</div>
+                    <span class="doctor-specialty">Neurology</span>
+                    <p>Expert in stroke management, epilepsy treatment, and neurodegenerative disorders. Published researcher.</p>
+                    <div class="doctor-details">
+                        <span><i class="fas fa-graduation-cap"></i> Johns Hopkins</span>
+                        <span><i class="fas fa-clock"></i> 20+ yrs</span>
+                        <span><i class="fas fa-star"></i> 4.8/5</span>
+                    </div>
+                    <a href="contact.html" class="doctor-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Doctor 3 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. Emily Rodriguez</h3>
+                    <div class="doctor-title">Director of Pediatrics</div>
+                    <span class="doctor-specialty">Pediatrics</span>
+                    <p>Specializes in neonatal care, child development, and adolescent medicine. Passionate about children's health.</p>
+                    <div class="doctor-details">
+                        <span><i class="fas fa-graduation-cap"></i> Stanford</span>
+                        <span><i class="fas fa-clock"></i> 18+ yrs</span>
+                        <span><i class="fas fa-star"></i> 4.9/5</span>
+                    </div>
+                    <a href="contact.html" class="doctor-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Doctor 4 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. James Okafor</h3>
+                    <div class="doctor-title">Chief of Surgery</div>
+                    <span class="doctor-specialty">Orthopedics</span>
+                    <p>Expert in joint replacement, sports medicine, and complex orthopedic surgeries. Serves national athletes.</p>
+                    <div class="doctor-details">
+                        <span><i class="fas fa-graduation-cap"></i> Mayo Clinic</span>
+                        <span><i class="fas fa-clock"></i> 22+ yrs</span>
+                        <span><i class="fas fa-star"></i> 4.7/5</span>
+                    </div>
+                    <a href="contact.html" class="doctor-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Doctor 5 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. Priya Sharma</h3>
+                    <div class="doctor-title">Head of Neurology</div>
+                    <span class="doctor-specialty">Neurology</span>
+                    <p>Specializes in stroke rehabilitation, multiple sclerosis, and movement disorders. Published researcher.</p>
+                    <div class="doctor-details">
+                        <span><i class="fas fa-graduation-cap"></i> Oxford</span>
+                        <span><i class="fas fa-clock"></i> 16+ yrs</span>
+                        <span><i class="fas fa-star"></i> 4.8/5</span>
+                    </div>
+                    <a href="contact.html" class="doctor-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Doctor 6 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. Robert Kim</h3>
+                    <div class="doctor-title">Director of Orthopedics</div>
+                    <span class="doctor-specialty">Orthopedics</span>
+                    <p>Expert in spine surgery, pediatric orthopedics, and minimally invasive procedures. Award-winning surgeon.</p>
+                    <div class="doctor-details">
+                        <span><i class="fas fa-graduation-cap"></i> UCLA</span>
+                        <span><i class="fas fa-clock"></i> 20+ yrs</span>
+                        <span><i class="fas fa-star"></i> 4.9/5</span>
+                    </div>
+                    <a href="contact.html" class="doctor-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Doctor 7 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. Lisa Thompson</h3>
+                    <div class="doctor-title">Head of Gynecology</div>
+                    <span class="doctor-specialty">Gynecology &amp; Obstetrics</span>
+                    <p>Specializes in high-risk pregnancies, fertility treatments, and minimally invasive gynecological surgeries.</p>
+                    <div class="doctor-details">
+                        <span><i class="fas fa-graduation-cap"></i> Columbia</span>
+                        <span><i class="fas fa-clock"></i> 17+ yrs</span>
+                        <span><i class="fas fa-star"></i> 4.8/5</span>
+                    </div>
+                    <a href="contact.html" class="doctor-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Doctor 8 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. David Park</h3>
+                    <div class="doctor-title">Director of Ophthalmology</div>
+                    <span class="doctor-specialty">Ophthalmology</span>
+                    <p>Expert in cataract surgery, LASIK, and retinal disorders. Leading vision care specialist in the region.</p>
+                    <div class="doctor-details">
+                        <span><i class="fas fa-graduation-cap"></i> UCSF</span>
+                        <span><i class="fas fa-clock"></i> 19+ yrs</span>
+                        <span><i class="fas fa-star"></i> 4.7/5</span>
+                    </div>
+                    <a href="contact.html" class="doctor-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Doctor 9 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. Maria Garcia</h3>
+                    <div class="doctor-title">Head of Pulmonology</div>
+                    <span class="doctor-specialty">Pulmonology</span>
+                    <p>Specializes in asthma, COPD, sleep disorders, and lung cancer treatment. Respected respiratory specialist.</p>
+                    <div class="doctor-details">
+                        <span><i class="fas fa-graduation-cap"></i> Duke</span>
+                        <span><i class="fas fa-clock"></i> 15+ yrs</span>
+                        <span><i class="fas fa-star"></i> 4.8/5</span>
+                    </div>
+                    <a href="contact.html" class="doctor-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Doctor 10 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. Ahmed Khan</h3>
+                    <div class="doctor-title">Chief of Nephrology</div>
+                    <span class="doctor-specialty">Nephrology</span>
+                    <p>Expert in kidney transplantation, dialysis, and hypertension management. Pioneer in renal care techniques.</p>
+                    <div class="doctor-details">
+                        <span><i class="fas fa-graduation-cap"></i> Johns Hopkins</span>
+                        <span><i class="fas fa-clock"></i> 18+ yrs</span>
+                        <span><i class="fas fa-star"></i> 4.7/5</span>
+                    </div>
+                    <a href="contact.html" class="doctor-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Doctor 11 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. Jennifer Lee</h3>
+                    <div class="doctor-title">Head of Gastroenterology</div>
+                    <span class="doctor-specialty">Gastroenterology</span>
+                    <p>Specializes in digestive disorders, endoscopy, and liver diseases. Focuses on preventive care and nutrition.</p>
+                    <div class="doctor-details">
+                        <span><i class="fas fa-graduation-cap"></i> Mayo Clinic</span>
+                        <span><i class="fas fa-clock"></i> 16+ yrs</span>
+                        <span><i class="fas fa-star"></i> 4.8/5</span>
+                    </div>
+                    <a href="contact.html" class="doctor-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Doctor 12 -->
+                <div class="doctor-card">
+                    <div class="doctor-avatar">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>Dr. Thomas Wilson</h3>
+                    <div class="doctor-title">Director of ENT</div>
+                    <span class="doctor-specialty">ENT (Ear, Nose &amp; Throat)</span>
+                    <p>Expert in sinus surgery, hearing restoration, and voice disorders. Provides comprehensive ENT care.</p>
+                    <div class="doctor-details">
+                        <span><i class="fas fa-graduation-cap"></i> Vanderbilt</span>
+                        <span><i class="fas fa-clock"></i> 14+ yrs</span>
+                        <span><i class="fas fa-star"></i> 4.6/5</span>
+                    </div>
+                    <a href="contact.html" class="doctor-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STATISTICS SECTION ===== -->
+    <section class="stats-section">
+        <div class="container">
+            <h2 class="section-title">Our Team at a Glance</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="number">100+</span>
+                    <span class="label">Expert Doctors</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">30+</span>
+                    <span class="label">Departments</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">25+</span>
+                    <span class="label">Years Average Experience</span>
+                </div>
+                <div class="stat-item">
+                    <span class="number">4.8/5</span>
+                    <span class="label">Average Patient Rating</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="cta-section" aria-label="Call to action">
+        <div class="container cta-container">
+            <div class="cta-text">
+                <h2>Ready to Meet Our Specialists?</h2>
+                <p>Book an appointment with one of our expert doctors and receive world-class care.</p>
+            </div>
+            <div class="cta-actions">
+                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book Appointment</a>
+                <a href="tel:+11234567890" class="btn btn-emergency"><i class="fas fa-phone" aria-hidden="true"></i> Emergency: +1 123 456 7890</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <div class="footer-logo"><i class="fas fa-heartbeat"></i><span>MediCare</span></div>
+                <p>Delivering compassionate, high-quality healthcare to our community since 2010.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="departments.html">Departments</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="health-tips.html">Health Tips</a></li><li><a href="contact.html">Contact</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Departments</h4>
+                <ul><li><a href="departments.html">Cardiology</a></li><li><a href="departments.html">Neurology</a></li><li><a href="departments.html">Orthopedics</a></li><li><a href="departments.html">Pediatrics</a></li><li><a href="departments.html">Gynecology</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Health St, City</li>
+                    <li><i class="fas fa-phone"></i> <a href="tel:+11234567890">+1 123 456 7890</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:info@medicare.com">info@medicare.com</a></li>
+                    <li><i class="fas fa-clock"></i> 24/7 Emergency</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><div class="container"><p>&copy; 2026 MediCare Health Center. All rights reserved.</p></div></div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Mobile menu toggle
+        const toggle = document.getElementById('navToggle');
+        const nav = document.getElementById('mainNav');
+        toggle.addEventListener('click', function() {
+            nav.classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-list a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>

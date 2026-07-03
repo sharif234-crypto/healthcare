@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Services | MediCare Health Center</title>
+    <meta name="description" content="Explore MediCare's comprehensive medical services including cardiology, neurology, orthopedics, pediatrics, and more advanced treatments." />
+    <meta name="keywords" content="medical services, healthcare services, cardiology, neurology, orthopedics, surgery, emergency care" />
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background: #f8fafc;
+            line-height: 1.6;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: #0f172a;
+            letter-spacing: -0.02em;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            margin: 0.6rem auto 0;
+            border-radius: 4px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.85rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 34px rgba(37, 99, 235, 0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #2563eb;
+            border: 2px solid #2563eb;
+        }
+        .btn-outline:hover {
+            background: #2563eb;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        .btn-emergency {
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.3);
+        }
+        .btn-emergency:hover {
+            transform: scale(1.04);
+            box-shadow: 0 12px 32px rgba(220, 38, 38, 0.4);
+        }
+        .btn-light {
+            background: #fff;
+            color: #1e293b;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+        }
+        .btn-light:hover {
+            background: #f1f5f9;
+            transform: translateY(-2px);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo a {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+        .logo i {
+            color: #2563eb;
+            margin-right: 10px;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .logo span {
+            background: linear-gradient(135deg, #0f172a, #334155);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            color: #0f172a;
+            cursor: pointer;
+            padding: 4px 8px;
+        }
+        .nav-list {
+            display: flex;
+            gap: 2.2rem;
+            align-items: center;
+        }
+        .nav-list a {
+            font-weight: 600;
+            color: #475569;
+            padding: 0.4rem 0;
+            border-bottom: 3px solid transparent;
+            transition: 0.25s;
+            font-size: 0.95rem;
+            letter-spacing: 0.2px;
+        }
+        .nav-list a:hover,
+        .nav-list a.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+
+        /* ===== SERVICES HERO ===== */
+        .services-hero {
+            position: relative;
+            background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+            padding: 4rem 0 3.5rem;
+            color: #fff;
+            overflow: hidden;
+        }
+        .services-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.2) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .services-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 720px;
+        }
+        .services-hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            letter-spacing: -0.03em;
+        }
+        .services-hero-content h1 span {
+            background: linear-gradient(135deg, #93c5fd, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .services-hero-content p {
+            font-size: 1.2rem;
+            opacity: 0.85;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+
+        /* ===== SERVICES GRID ===== */
+        .services-section {
+            padding: 5rem 0;
+            background: #ffffff;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+        .service-card {
+            background: #f8fafc;
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            border: 1px solid #e9edf2;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            opacity: 0;
+            transition: 0.4s;
+        }
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.06);
+            border-color: #2563eb;
+        }
+        .service-card .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .service-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+        .service-card p {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+        .service-card .service-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #e9edf2;
+        }
+        .service-card .service-features span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #e9edf2;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #1e293b;
+        }
+        .service-card .service-features span i {
+            color: #2563eb;
+        }
+        .service-card .service-cta {
+            margin-top: 1.2rem;
+            display: inline-block;
+            font-weight: 600;
+            color: #2563eb;
+            transition: 0.25s;
+        }
+        .service-card .service-cta i {
+            transition: 0.25s;
+            margin-left: 4px;
+        }
+        .service-card .service-cta:hover {
+            color: #1d4ed8;
+        }
+        .service-card .service-cta:hover i {
+            transform: translateX(4px);
+        }
+
+        /* ===== SPECIALTIES SECTION ===== */
+        .specialties-section {
+            padding: 4rem 0;
+            background: #f1f5f9;
+        }
+        .specialties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        .specialty-item {
+            background: #fff;
+            padding: 2rem 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #e9edf2;
+            transition: 0.3s;
+        }
+        .specialty-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+            border-color: #2563eb;
+        }
+        .specialty-item i {
+            font-size: 2.5rem;
+            color: #2563eb;
+            margin-bottom: 0.6rem;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .specialty-item h4 {
+            font-weight: 600;
+            color: #0f172a;
+            font-size: 1rem;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            color: #fff;
+        }
+        .cta-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .cta-text h2 {
+            font-size: 2rem;
+            font-weight: 800;
+        }
+        .cta-text p {
+            opacity: 0.8;
+        }
+        .cta-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: #0f172a;
+            color: #cbd5e1;
+            padding: 4rem 0 0;
+        }
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            padding-bottom: 2.5rem;
+            border-bottom: 1px solid #1e293b;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.8rem;
+        }
+        .footer-logo i {
+            color: #2563eb;
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+        .footer-col p {
+            margin: 0.8rem 0 1.2rem;
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+        .footer-social a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: #1e293b;
+            color: #cbd5e1;
+            border-radius: 50%;
+            margin-right: 0.6rem;
+            transition: 0.25s;
+            font-size: 1rem;
+        }
+        .footer-social a:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+        .footer-col ul li {
+            margin-bottom: 0.6rem;
+        }
+        .footer-col ul li a:hover {
+            color: #fff;
+        }
+        .footer-contact li {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.6rem;
+            font-size: 0.95rem;
+        }
+        .footer-contact i {
+            color: #2563eb;
+            width: 20px;
+        }
+        .footer-bottom {
+            padding: 1.5rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #64748b;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            .services-hero-content h1 {
+                font-size: 2.8rem;
+            }
+            .services-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            .nav {
+                display: none;
+                width: 100%;
+                background: #fff;
+                padding: 1.2rem 0;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 999;
+                border-radius: 0 0 20px 20px;
+            }
+            .nav.open {
+                display: block;
+            }
+            .nav-list {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 0 24px;
+            }
+            .nav-list a {
+                display: block;
+                padding: 0.6rem 0;
+            }
+            .services-hero {
+                padding: 3.5rem 0;
+            }
+            .services-hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .specialties-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .cta-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        @media (max-width: 480px) {
+            .services-hero-content h1 {
+                font-size: 1.8rem;
+            }
+            .specialties-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header" role="banner">
+        <div class="container header-container">
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-heartbeat" aria-hidden="true"></i>
+                    <span>MediCare</span>
+                </a>
+            </div>
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <i class="fas fa-bars" aria-hidden="true"></i>
+            </button>
+            <nav class="nav" id="mainNav" role="navigation" aria-label="Main navigation">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="departments.html">Departments</a></li>
+                    <li><a href="doctors.html">Doctors</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="health-tips.html">Health Tips</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== SERVICES HERO ===== -->
+    <section class="services-hero" aria-label="Services hero banner">
+        <div class="container services-hero-content">
+            <h1>Our <span>Services</span></h1>
+            <p>Explore our comprehensive range of medical services and advanced treatments designed to meet all your healthcare needs.</p>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES GRID ===== -->
+    <section class="services-section">
+        <div class="container">
+            <h2 class="section-title">Medical Services</h2>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-heart"></i></div>
+                    <h3>Cardiology Services</h3>
+                    <p>Comprehensive heart care including diagnostic tests, interventional procedures, cardiac surgery, and rehabilitation programs.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> ECG &amp; Echo</span>
+                        <span><i class="fas fa-check"></i> Angiography</span>
+                        <span><i class="fas fa-check"></i> Bypass Surgery</span>
+                    </div>
+                    <a href="contact.html" class="service-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-brain"></i></div>
+                    <h3>Neurology Services</h3>
+                    <p>Advanced diagnosis and treatment for brain, spine, and nervous system disorders including stroke, epilepsy, and Parkinson's.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> MRI &amp; CT Scan</span>
+                        <span><i class="fas fa-check"></i> Stroke Care</span>
+                        <span><i class="fas fa-check"></i> Neuro Rehab</span>
+                    </div>
+                    <a href="contact.html" class="service-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-bone"></i></div>
+                    <h3>Orthopedics Services</h3>
+                    <p>Specialized care for musculoskeletal conditions including joint replacements, sports injuries, spine surgery, and fracture management.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Joint Replacement</span>
+                        <span><i class="fas fa-check"></i> Sports Medicine</span>
+                        <span><i class="fas fa-check"></i> Fracture Care</span>
+                    </div>
+                    <a href="contact.html" class="service-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-baby"></i></div>
+                    <h3>Pediatrics Services</h3>
+                    <p>Comprehensive healthcare for infants, children, and adolescents including general pediatrics, neonatology, and child development.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Newborn Care</span>
+                        <span><i class="fas fa-check"></i> Vaccinations</span>
+                        <span><i class="fas fa-check"></i> Child Development</span>
+                    </div>
+                    <a href="contact.html" class="service-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-female"></i></div>
+                    <h3>Gynecology Services</h3>
+                    <p>Complete women's health services including prenatal care, maternity, fertility treatments, and gynecological surgeries.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Maternity Care</span>
+                        <span><i class="fas fa-check"></i> Fertility Treatment</span>
+                        <span><i class="fas fa-check"></i> Gynecological Surgery</span>
+                    </div>
+                    <a href="contact.html" class="service-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Ophthalmology Services</h3>
+                    <p>Advanced eye care including cataract surgery, laser vision correction, glaucoma treatment, and retinal disorders management.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Cataract Surgery</span>
+                        <span><i class="fas fa-check"></i> LASIK</span>
+                        <span><i class="fas fa-check"></i> Retinal Care</span>
+                    </div>
+                    <a href="contact.html" class="service-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-lungs"></i></div>
+                    <h3>Pulmonology Services</h3>
+                    <p>Expert care for respiratory conditions including asthma, COPD, pneumonia, lung cancer, and sleep disorders.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Asthma Care</span>
+                        <span><i class="fas fa-check"></i> COPD Management</span>
+                        <span><i class="fas fa-check"></i> Sleep Studies</span>
+                    </div>
+                    <a href="contact.html" class="service-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-kidney"></i></div>
+                    <h3>Nephrology Services</h3>
+                    <p>Comprehensive kidney care including dialysis, kidney transplant, hypertension management, and electrolyte disorders.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Dialysis</span>
+                        <span><i class="fas fa-check"></i> Kidney Transplant</span>
+                        <span><i class="fas fa-check"></i> Hypertension Care</span>
+                    </div>
+                    <a href="contact.html" class="service-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 9 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-stethoscope"></i></div>
+                    <h3>Gastroenterology Services</h3>
+                    <p>Diagnosis and treatment of digestive system disorders including endoscopy, colonoscopy, liver diseases, and IBS.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Endoscopy</span>
+                        <span><i class="fas fa-check"></i> Colonoscopy</span>
+                        <span><i class="fas fa-check"></i> Liver Care</span>
+                    </div>
+                    <a href="contact.html" class="service-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 10 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-allergies"></i></div>
+                    <h3>Dermatology Services</h3>
+                    <p>Comprehensive skin care including acne treatment, skin cancer screening, cosmetic dermatology, and laser therapies.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Acne Treatment</span>
+                        <span><i class="fas fa-check"></i> Skin Cancer Screening</span>
+                        <span><i class="fas fa-check"></i> Cosmetic Dermatology</span>
+                    </div>
+                    <a href="contact.html" class="service-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 11 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-ear-deaf"></i></div>
+                    <h3>ENT Services</h3>
+                    <p>Specialized care for ear, nose, and throat conditions including sinus surgery, hearing loss, voice disorders, and allergies.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Sinus Surgery</span>
+                        <span><i class="fas fa-check"></i> Hearing Restoration</span>
+                        <span><i class="fas fa-check"></i> Voice Therapy</span>
+                    </div>
+                    <a href="contact.html" class="service-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+
+                <!-- Service 12 -->
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-blender-phone"></i></div>
+                    <h3>Urology Services</h3>
+                    <p>Expert care for urinary tract and male reproductive system including kidney stones, prostate disorders, and urological surgeries.</p>
+                    <div class="service-features">
+                        <span><i class="fas fa-check"></i> Kidney Stone Care</span>
+                        <span><i class="fas fa-check"></i> Prostate Care</span>
+                        <span><i class="fas fa-check"></i> Urological Surgery</span>
+                    </div>
+                    <a href="contact.html" class="service-cta">Book Appointment <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SPECIALTIES SECTION ===== -->
+    <section class="specialties-section">
+        <div class="container">
+            <h2 class="section-title">Our Specialties</h2>
+            <div class="specialties-grid">
+                <div class="specialty-item">
+                    <i class="fas fa-heart"></i>
+                    <h4>Cardiology</h4>
+                </div>
+                <div class="specialty-item">
+                    <i class="fas fa-brain"></i>
+                    <h4>Neurology</h4>
+                </div>
+                <div class="specialty-item">
+                    <i class="fas fa-bone"></i>
+                    <h4>Orthopedics</h4>
+                </div>
+                <div class="specialty-item">
+                    <i class="fas fa-baby"></i>
+                    <h4>Pediatrics</h4>
+                </div>
+                <div class="specialty-item">
+                    <i class="fas fa-female"></i>
+                    <h4>Gynecology</h4>
+                </div>
+                <div class="specialty-item">
+                    <i class="fas fa-eye"></i>
+                    <h4>Ophthalmology</h4>
+                </div>
+                <div class="specialty-item">
+                    <i class="fas fa-lungs"></i>
+                    <h4>Pulmonology</h4>
+                </div>
+                <div class="specialty-item">
+                    <i class="fas fa-kidney"></i>
+                    <h4>Nephrology</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <section class="cta-section" aria-label="Call to action">
+        <div class="container cta-container">
+            <div class="cta-text">
+                <h2>Need Expert Medical Care?</h2>
+                <p>Our specialized services are ready to serve you. Book an appointment today.</p>
+            </div>
+            <div class="cta-actions">
+                <a href="contact.html" class="btn btn-primary"><i class="fas fa-calendar-check" aria-hidden="true"></i> Book Appointment</a>
+                <a href="tel:+11234567890" class="btn btn-emergency"><i class="fas fa-phone" aria-hidden="true"></i> Emergency: +1 123 456 7890</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer" role="contentinfo">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <div class="footer-logo"><i class="fas fa-heartbeat"></i><span>MediCare</span></div>
+                <p>Delivering compassionate, high-quality healthcare to our community since 2010.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="departments.html">Departments</a></li><li><a href="doctors.html">Doctors</a></li><li><a href="services.html">Services</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="health-tips.html">Health Tips</a></li><li><a href="contact.html">Contact</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Departments</h4>
+                <ul><li><a href="departments.html">Cardiology</a></li><li><a href="departments.html">Neurology</a></li><li><a href="departments.html">Orthopedics</a></li><li><a href="departments.html">Pediatrics</a></li><li><a href="departments.html">Gynecology</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul class="footer-contact">
+                    <li><i class="fas fa-map-marker-alt"></i> 123 Health St, City</li>
+                    <li><i class="fas fa-phone"></i> <a href="tel:+11234567890">+1 123 456 7890</a></li>
+                    <li><i class="fas fa-envelope"></i> <a href="mailto:info@medicare.com">info@medicare.com</a></li>
+                    <li><i class="fas fa-clock"></i> 24/7 Emergency</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom"><div class="container"><p>&copy; 2026 MediCare Health Center. All rights reserved.</p></div></div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        // Mobile menu toggle
+        const toggle = document.getElementById('navToggle');
+        const nav = document.getElementById('mainNav');
+        toggle.addEventListener('click', function() {
+            nav.classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-list a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('open');
+            });
+        });
+    </script>
+</body>
+</html>
